@@ -1,10 +1,9 @@
 {
-  "require": ["dotenv/config"],
+  "require": ["dotenv/config", "./test/setup.js"],
   "timeout": 5000,
   "exit": true,
   "recursive": true,
   "spec": "test/**/*.test.js",
   "reporter": "spec",
-  "color": true,
-  "node-option": ["--require=./test/setup.js"]
+  "color": true
 }

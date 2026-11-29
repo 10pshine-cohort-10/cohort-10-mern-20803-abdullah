@@ -1,6 +1,9 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
+// Mock the API service to avoid actual HTTP calls
+jest.mock('./services/api');
+
 describe('App Component', () => {
   test('renders Notes Application heading', () => {
     render(<App />);
