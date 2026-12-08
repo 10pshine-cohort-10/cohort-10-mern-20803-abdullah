@@ -3,9 +3,38 @@ reviews:
   review_status: true
   poem: false
   auto_review:
+    enabled: true
     base_branches:
       - main
       - develop
   path_instructions:
-    - path: "**/*"
-      instructions: "Flag missing TypeScript types as HIGH. Flag async/await without try-catch as MEDIUM. Check React component structure and missing prop validation."
+    - path: "**/*.js"
+      instructions: |
+        Review JavaScript code for:
+        - Flag async/await without try-catch as HIGH priority
+        - Check for proper error handling in Express routes and middleware
+        - Verify database queries have error handling
+        - Ensure proper input validation and sanitization
+    - path: "backend/**/*.js"
+      instructions: |
+        Backend specific checks:
+        - Verify proper use of logger (Pino) instead of console.log
+        - Check for SQL injection vulnerabilities
+        - Ensure proper connection pool management
+        - Validate Express middleware order and error handlers
+        - Check for proper HTTP status codes
+    - path: "frontend/src/**/*.js"
+      instructions: |
+        Frontend specific checks:
+        - Flag missing prop-types or propTypes validation as MEDIUM
+        - Check React component structure and hooks usage
+        - Verify proper error boundaries
+        - Check for memory leaks in useEffect cleanup
+        - Ensure accessibility (a11y) best practices
+    - path: "**/*.test.js"
+      instructions: |
+        Test code checks:
+        - Ensure test descriptions are clear and meaningful
+        - Check for proper assertions
+        - Verify test coverage for edge cases
+        - Flag missing cleanup in test hooks
