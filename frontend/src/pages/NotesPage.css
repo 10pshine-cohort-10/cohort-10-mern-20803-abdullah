@@ -1,0 +1,110 @@
+.notes-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Crimson Text', Georgia, serif;
+  background-color: #faf9f6;
+  min-height: 100vh;
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+.notes-header h1 {
+  margin: 0;
+  color: #2d2d2d;
+  font-size: 2.5rem;
+  font-weight: 400;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px 20px;
+  color: #6b7280;
+}
+
+.error-message {
+  background-color: #fff4f4;
+  border: 2px solid #ef4444;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 24px;
+  box-shadow: 6px 6px 0 rgba(239, 68, 68, 0.1);
+}
+
+.error-message p {
+  margin: 0 0 10px 0;
+  color: #b91c1c;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.error-message button {
+  padding: 8px 16px;
+  background-color: #6b9080;
+  color: white;
+  border: 2px solid #2d2d2d;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: 'IBM Plex Mono', monospace;
+  transition: all 0.3s;
+}
+
+.error-message button:hover {
+  background-color: #5a7a6a;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.empty-state p {
+  font-size: 1.2rem;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border: 3px solid #2d2d2d;
+  border-radius: 10px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 5px 5px 0 rgba(45, 45, 45, 0.2);
+}
+
+.btn-primary {
+  background-color: #6b9080;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #5a7a6a;
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 rgba(45, 45, 45, 0.3);
+}
+
+@media (max-width: 768px) {
+  .notes-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+
+  .notes-grid {
+    grid-template-columns: 1fr;
+  }
+}

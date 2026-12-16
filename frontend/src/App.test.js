@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import App from './App';
 
-// Mock the API service to avoid actual HTTP calls
 jest.mock('./services/api', () => ({
   __esModule: true,
   default: {
@@ -13,21 +12,33 @@ jest.mock('./services/api', () => ({
 }));
 
 describe('App Component', () => {
-  test('renders Notes Application heading', () => {
+  test('renders ScribeFlow landing page', () => {
     render(<App />);
-    const headingElement = screen.getByText(/Notes Application/i);
+    const headingElement = screen.getByText(/Digitalize/i);
     expect(headingElement).toBeInTheDocument();
   });
 
-  test('renders Backend Status section', () => {
+  test('renders handwritten text in hero', () => {
     render(<App />);
-    const statusElement = screen.getByText(/Backend Status/i);
-    expect(statusElement).toBeInTheDocument();
+    const handwrittenText = screen.getByText(/handwritten/i);
+    expect(handwrittenText).toBeInTheDocument();
   });
 
-  test('renders Getting Started section', () => {
+  test('renders Get Started button', () => {
     render(<App />);
-    const gettingStartedElement = screen.getByText(/Getting Started/i);
-    expect(gettingStartedElement).toBeInTheDocument();
+    const buttons = screen.getAllByText(/Get Started/i);
+    expect(buttons.length).toBeGreaterThan(0);
+  });
+
+  test('renders Features section', () => {
+    render(<App />);
+    const featuresHeading = screen.getByText(/Powerful/i);
+    expect(featuresHeading).toBeInTheDocument();
+  });
+
+  test('renders Instant Notion Sync feature', () => {
+    render(<App />);
+    const feature = screen.getByText(/Instant Notion Sync/i);
+    expect(feature).toBeInTheDocument();
   });
 });
