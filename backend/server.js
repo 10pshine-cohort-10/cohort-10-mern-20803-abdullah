@@ -30,7 +30,7 @@ app.get('/health', (req, res) => {
   });
 });
 
-// API routes will be added here
+// API routes
 app.use('/api/notes', require('./routes/notes'));
 
 // 404 handler
