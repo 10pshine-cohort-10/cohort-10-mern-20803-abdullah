@@ -4,24 +4,25 @@ const logger = require('../utils/logger');
 class Note {
   /**
    * Create a new note
-   * @param {Object} noteData - Note data {title, content}
+   * @param {Object} noteData - Note data {title, content, userId}
    * @returns {Promise<Object>} Created note with id
    */
   static async create(noteData) {
-    const { title, content } = noteData;
+    const { title, content, userId } = noteData;
 
     try {
       const [result] = await promisePool.query(
-        'INSERT INTO notes (title, content) VALUES (?, ?)',
-        [title, content]
+        'INSERT INTO notes (title, content, user_id) VALUES (?, ?, ?)',
+        [title, content, userId]
       );
 
-      logger.info({ noteId: result.insertId }, 'Note created successfully');
+      logger.info({ noteId: result.insertId, userId }, 'Note created successfully');
 
       return {
         id: result.insertId,
         title,
         content,
+        user_id: userId,
         created_at: new Date(),
         updated_at: new Date(),
       };
@@ -45,6 +46,26 @@ class Note {
       return rows;
     } catch (error) {
       logger.error({ error: error.message }, 'Error fetching notes');
+      throw error;
+    }
+  }
+
+  /**
+   * Get all notes for a specific user
+   * @param {number} userId - User ID
+   * @returns {Promise<Array>} Array of user's notes
+   */
+  static async findByUserId(userId) {
+    try {
+      const [rows] = await promisePool.query(
+        'SELECT * FROM notes WHERE user_id = ? ORDER BY created_at DESC',
+        [userId]
+      );
+
+      logger.info({ userId, count: rows.length }, 'User notes retrieved successfully');
+      return rows;
+    } catch (error) {
+      logger.error({ error: error.message, userId }, 'Error fetching user notes');
       throw error;
     }
   }
