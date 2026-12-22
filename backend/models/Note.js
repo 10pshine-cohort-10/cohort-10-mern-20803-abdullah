@@ -147,6 +147,90 @@ class Note {
       throw error;
     }
   }
+
+  /**
+   * Search and filter notes for a specific user
+   * @param {number} userId - User ID
+   * @param {Object} filters - Filter options {search, dateFrom, dateTo, sortBy, sortOrder, limit, offset}
+   * @returns {Promise<Object>} Object with notes array and total count
+   */
+  static async searchAndFilter(userId, filters = {}) {
+    const {
+      search = '',
+      dateFrom = null,
+      dateTo = null,
+      sortBy = 'created_at',
+      sortOrder = 'DESC',
+      limit = 50,
+      offset = 0
+    } = filters;
+
+    try {
+      let query = 'SELECT * FROM notes WHERE user_id = ?';
+      let countQuery = 'SELECT COUNT(*) as total FROM notes WHERE user_id = ?';
+      const params = [userId];
+      const countParams = [userId];
+
+      // Add search filter
+      if (search && search.trim()) {
+        query += ' AND (title LIKE ? OR content LIKE ?)';
+        countQuery += ' AND (title LIKE ? OR content LIKE ?)';
+        const searchTerm = `%${search.trim()}%`;
+        params.push(searchTerm, searchTerm);
+        countParams.push(searchTerm, searchTerm);
+      }
+
+      // Add date range filter
+      if (dateFrom) {
+        query += ' AND created_at >= ?';
+        countQuery += ' AND created_at >= ?';
+        params.push(dateFrom);
+        countParams.push(dateFrom);
+      }
+
+      if (dateTo) {
+        query += ' AND created_at <= ?';
+        countQuery += ' AND created_at <= ?';
+        params.push(dateTo);
+        countParams.push(dateTo);
+      }
+
+      // Add sorting
+      const validSortColumns = ['created_at', 'updated_at', 'title'];
+      const validSortOrders = ['ASC', 'DESC'];
+      const safeSortBy = validSortColumns.includes(sortBy) ? sortBy : 'created_at';
+      const safeSortOrder = validSortOrders.includes(sortOrder.toUpperCase()) ? sortOrder.toUpperCase() : 'DESC';
+      
+      query += ` ORDER BY ${safeSortBy} ${safeSortOrder}`;
+
+      // Add pagination
+      query += ' LIMIT ? OFFSET ?';
+      params.push(parseInt(limit), parseInt(offset));
+
+      // Execute queries
+      const [notes] = await promisePool.query(query, params);
+      const [countResult] = await promisePool.query(countQuery, countParams);
+      const total = countResult[0].total;
+
+      logger.info({ 
+        userId, 
+        filters, 
+        resultsCount: notes.length,
+        total 
+      }, 'Notes searched and filtered successfully');
+
+      return {
+        notes,
+        total,
+        limit: parseInt(limit),
+        offset: parseInt(offset),
+        hasMore: (parseInt(offset) + notes.length) < total
+      };
+    } catch (error) {
+      logger.error({ error: error.message, userId, filters }, 'Error searching/filtering notes');
+      throw error;
+    }
+  }
 }
 
 module.exports = Note;
