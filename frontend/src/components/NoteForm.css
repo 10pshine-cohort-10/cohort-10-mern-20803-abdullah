@@ -1,0 +1,72 @@
+.note-form {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  padding: 40px;
+  border: 3px solid #2d2d2d;
+  border-radius: 20px;
+  box-shadow: 12px 12px 0 rgba(45, 45, 45, 0.1);
+  font-family: 'Crimson Text', Georgia, serif;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2d2d2d;
+  font-size: 1.2rem;
+  font-family: 'Crimson Text', Georgia, serif;
+}
+
+.required {
+  color: #ef4444;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px;
+  border: 2px solid #2d2d2d;
+  border-radius: 10px;
+  font-size: 16px;
+  font-family: 'Crimson Text', Georgia, serif;
+  transition: all 0.3s;
+  background-color: #faf9f6;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #6b9080;
+  background-color: white;
+  box-shadow: 4px 4px 0 rgba(107, 144, 128, 0.1);
+}
+
+.form-group input.error,
+.form-group textarea.error {
+  border-color: #ef4444;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 200px;
+  line-height: 1.7;
+}
+
+.error-message {
+  display: block;
+  margin-top: 6px;
+  color: #ef4444;
+  font-size: 14px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 24px;
+}
