@@ -17,7 +17,7 @@ function NotesPage() {
   const fetchNotes = async () => {
     try {
       setLoading(true);
-      const response = await api.get('/api/notes');
+      const response = await api.get('/notes');
       setNotes(response.data.data);
       setError(null);
     } catch (err) {
@@ -31,7 +31,7 @@ function NotesPage() {
   const handleDelete = async (id) => {
     if (window.confirm('Are you sure you want to delete this note?')) {
       try {
-        await api.delete(`/api/notes/${id}`);
+        await api.delete(`/notes/${id}`);
         setNotes(notes.filter(note => note.id !== id));
       } catch (err) {
         alert('Failed to delete note. Please try again.');

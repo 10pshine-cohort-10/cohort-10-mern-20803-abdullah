@@ -13,7 +13,7 @@ function CreateNotePage() {
     try {
       setLoading(true);
       setError(null);
-      await api.post('/api/notes', noteData);
+      await api.post('/notes', noteData);
       navigate('/notes');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to create note. Please try again.');
