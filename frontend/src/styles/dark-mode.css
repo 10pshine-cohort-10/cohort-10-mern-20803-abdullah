@@ -1,0 +1,370 @@
+/* Dark Mode for NotePlus Template */
+
+:root {
+  /* Light Theme (Default) */
+  --np-body-bg: #f5f7fa;
+  --np-sidebar-bg: #ffffff;
+  --np-main-bg: #ffffff;
+  --np-text-primary: #1b2e4b;
+  --np-text-secondary: #778ca2;
+  --np-border-color: #e1e5eb;
+  --np-hover-bg: #f5f7fa;
+  --np-input-bg: #ffffff;
+  --np-shadow: rgba(27, 46, 75, 0.1);
+}
+
+[data-theme="dark"] {
+  /* Dark Theme - Adjusted colors */
+  --np-body-bg: #1e2139;
+  --np-sidebar-bg: #252945;
+  --np-main-bg: #2d3250;
+  --np-text-primary: #f0f2f5;
+  --np-text-secondary: #b8bcc8;
+  --np-border-color: #3a3f5c;
+  --np-hover-bg: #353b5a;
+  --np-input-bg: #353b5a;
+  --np-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Apply theme */
+[data-theme="dark"] body {
+  background-color: var(--np-body-bg);
+  color: var(--np-text-primary);
+}
+
+/* Sidebar */
+[data-theme="dark"] .np-sidebar {
+  background-color: var(--np-sidebar-bg);
+  border-right-color: var(--np-border-color);
+}
+
+[data-theme="dark"] .np-sidebar .np-brand {
+  color: var(--np-text-primary);
+  border-bottom-color: var(--np-border-color);
+}
+
+[data-theme="dark"] .np-sidebar input {
+  background-color: var(--np-input-bg);
+  border-color: var(--np-border-color);
+  color: var(--np-text-primary);
+}
+
+[data-theme="dark"] .np-sidebar input::placeholder {
+  color: var(--np-text-secondary);
+}
+
+/* Menu items */
+[data-theme="dark"] .np-menu a,
+[data-theme="dark"] .np-menu button {
+  color: var(--np-text-secondary);
+}
+
+[data-theme="dark"] .np-menu a:hover,
+[data-theme="dark"] .np-menu button:hover {
+  background-color: var(--np-hover-bg);
+  color: var(--np-text-primary);
+}
+
+[data-theme="dark"] .np-menu a.active,
+[data-theme="dark"] .np-menu button.active {
+  background-color: var(--np-hover-bg);
+  color: #1b84ff;
+}
+
+[data-theme="dark"] .np-submenu a {
+  color: var(--np-text-secondary);
+}
+
+[data-theme="dark"] .np-submenu a:hover {
+  color: var(--np-text-primary);
+}
+
+/* Upgrade section */
+[data-theme="dark"] .np-upgrade {
+  background-color: var(--np-hover-bg);
+  border-top-color: var(--np-border-color);
+}
+
+[data-theme="dark"] .np-upgrade p {
+  color: var(--np-text-secondary);
+}
+
+[data-theme="dark"] .np-upgrade button {
+  background-color: #1b84ff;
+  color: #ffffff;
+}
+
+/* Main content area */
+[data-theme="dark"] .np-main {
+  background-color: var(--np-main-bg);
+}
+
+/* Header */
+[data-theme="dark"] .np-header {
+  background-color: var(--np-sidebar-bg);
+  border-bottom-color: var(--np-border-color);
+}
+
+[data-theme="dark"] .np-header input {
+  background-color: var(--np-input-bg);
+  border-color: var(--np-border-color);
+  color: var(--np-text-primary);
+}
+
+[data-theme="dark"] .np-header input::placeholder {
+  color: var(--np-text-secondary);
+}
+
+/* Content */
+[data-theme="dark"] .np-content {
+  background-color: var(--np-main-bg);
+  color: var(--np-text-primary);
+}
+
+/* Empty state */
+[data-theme="dark"] .np-content h2,
+[data-theme="dark"] .np-content h3,
+[data-theme="dark"] .np-content h4 {
+  color: var(--np-text-primary);
+}
+
+[data-theme="dark"] .np-content p {
+  color: var(--np-text-secondary);
+}
+
+/* Cards */
+[data-theme="dark"] .card,
+[data-theme="dark"] .note-card {
+  background-color: var(--np-sidebar-bg);
+  border-color: var(--np-border-color);
+  color: var(--np-text-primary);
+}
+
+/* Buttons */
+[data-theme="dark"] .np-btn-primary {
+  background-color: #1b84ff;
+  border-color: #1b84ff;
+  color: #ffffff;
+}
+
+[data-theme="dark"] button[type="button"] {
+  color: var(--np-text-secondary);
+}
+
+/* Avatar */
+[data-theme="dark"] .np-avatar {
+  background-color: var(--np-hover-bg);
+  color: var(--np-text-primary);
+}
+
+/* Dropdown */
+[data-theme="dark"] .np-dropdown {
+  background-color: var(--np-sidebar-bg);
+  border-color: var(--np-border-color);
+  box-shadow: 0 4px 12px var(--np-shadow);
+}
+
+[data-theme="dark"] .np-dropdown button {
+  color: var(--np-text-secondary);
+}
+
+[data-theme="dark"] .np-dropdown button:hover {
+  background-color: var(--np-hover-bg);
+  color: var(--np-text-primary);
+}
+
+/* Tabs */
+[data-theme="dark"] .nav-tabs .nav-link {
+  color: var(--np-text-secondary);
+  border-color: transparent;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link.active {
+  color: #1b84ff;
+  border-color: var(--np-border-color) var(--np-border-color) transparent;
+  background-color: var(--np-main-bg);
+}
+
+/* Icons */
+[data-theme="dark"] i {
+  color: var(--np-text-secondary);
+}
+
+[data-theme="dark"] .active i {
+  color: #1b84ff;
+}
+
+/* Footer links */
+[data-theme="dark"] footer a {
+  color: var(--np-text-secondary);
+}
+
+[data-theme="dark"] footer a:hover {
+  color: var(--np-text-primary);
+}
+
+/* Backdrop */
+[data-theme="dark"] .np-backdrop {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Theme toggle button specific */
+[data-theme="dark"] .np-theme-toggle {
+  color: var(--np-text-secondary);
+}
+
+[data-theme="dark"] .np-theme-toggle:hover {
+  color: var(--np-text-primary);
+}
+
+/* Forms and inputs */
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background-color: var(--np-input-bg);
+  border-color: var(--np-border-color);
+  color: var(--np-text-primary);
+}
+
+[data-theme="dark"] input:focus,
+[data-theme="dark"] textarea:focus,
+[data-theme="dark"] select:focus {
+  border-color: #1b84ff;
+  background-color: var(--np-input-bg);
+  color: var(--np-text-primary);
+}
+
+/* Text colors */
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6 {
+  color: var(--np-text-primary);
+}
+
+[data-theme="dark"] .text-muted {
+  color: var(--np-text-secondary) !important;
+}
+
+/* Keep blue accent color */
+[data-theme="dark"] .text-primary {
+  color: #1b84ff !important;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Preserve fast transitions for interactions */
+button,
+a,
+.np-menu a,
+.np-menu button {
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+
+/* Additional dark mode fixes */
+
+/* Content area - lighter background */
+[data-theme="dark"] .np-content {
+  background-color: #2d3250 !important;
+}
+
+/* Write note section */
+[data-theme="dark"] .np-content > div {
+  background-color: #353b5a;
+  border-radius: 8px;
+  padding: 20px;
+}
+
+/* Headings in content */
+[data-theme="dark"] .np-content h1,
+[data-theme="dark"] .np-content h2 {
+  color: #f0f2f5 !important;
+}
+
+/* Empty state text */
+[data-theme="dark"] .np-content p {
+  color: #b8bcc8 !important;
+}
+
+/* Icons in content */
+[data-theme="dark"] .np-content i,
+[data-theme="dark"] .np-content svg {
+  color: #b8bcc8;
+}
+
+/* Tabs in dark mode */
+[data-theme="dark"] .nav-tabs {
+  border-bottom-color: #3a3f5c;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link {
+  color: #b8bcc8;
+}
+
+[data-theme="dark"] .nav-tabs .nav-link:hover {
+  color: #1b84ff;
+}
+
+/* Search input in header - better visibility */
+[data-theme="dark"] .np-header input {
+  background-color: #353b5a !important;
+  color: #f0f2f5 !important;
+}
+
+/* Sidebar search input */
+[data-theme="dark"] .np-sidebar input {
+  background-color: #353b5a !important;
+  color: #f0f2f5 !important;
+}
+
+/* Reminder section - active link */
+[data-theme="dark"] .np-menu a.active {
+  color: #1b84ff !important;
+  background-color: #353b5a !important;
+}
+
+/* Footer in dark mode */
+[data-theme="dark"] footer {
+  background-color: #252945;
+  border-top-color: #3a3f5c;
+  color: #b8bcc8;
+}
+
+/* New note button - keep bright */
+[data-theme="dark"] .btn-primary,
+[data-theme="dark"] button[style*="background-color: rgb(27, 132, 255)"] {
+  background-color: #1b84ff !important;
+  color: #ffffff !important;
+}
+
+/* Avatar in dark mode */
+[data-theme="dark"] .np-avatar {
+  background-color: #353b5a;
+  color: #f0f2f5;
+  border-color: #3a3f5c;
+}
+
+/* Better text visibility in sidebar */
+[data-theme="dark"] .np-sidebar,
+[data-theme="dark"] .np-menu {
+  color: #b8bcc8;
+}
+
+[data-theme="dark"] .np-brand {
+  color: #f0f2f5 !important;
+}
+
+/* Grid/List view icons */
+[data-theme="dark"] .np-content button i {
+  color: #b8bcc8;
+}
+
+[data-theme="dark"] .np-content button:hover i {
+  color: #1b84ff;
+}

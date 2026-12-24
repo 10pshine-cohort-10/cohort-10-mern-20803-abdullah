@@ -4,9 +4,13 @@
   "description": "Frontend for Full-Stack Notes Application",
   "private": true,
   "dependencies": {
+    "@fortawesome/fontawesome-free": "^6.5.1",
     "axios": "^1.6.2",
+    "bootstrap": "^4.6.2",
     "react": "^18.2.0",
+    "react-bootstrap": "^1.6.7",
     "react-dom": "^18.2.0",
+    "react-quill": "^2.0.0",
     "react-router-dom": "^6.20.1",
     "react-scripts": "5.0.1"
   },
