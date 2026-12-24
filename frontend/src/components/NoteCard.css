@@ -1,104 +1,140 @@
-.note-card {
-  background: white;
-  border: 3px solid #2d2d2d;
-  border-radius: 16px;
-  padding: 24px;
-  box-shadow: 8px 8px 0 rgba(45, 45, 45, 0.1);
-  transition: all 0.3s ease;
-  font-family: 'Crimson Text', Georgia, serif;
+.np-note {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(50, 66, 83, 0.05);
+  border-bottom: 4px solid var(--np-info);
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
   position: relative;
 }
 
-.note-card:hover {
-  transform: translate(-2px, -2px) rotate(-1deg);
-  box-shadow: 12px 12px 0 rgba(107, 144, 128, 0.15);
-  border-color: #6b9080;
-}
+.np-note-info { border-bottom-color: #17a2b8; }
+.np-note-purple { border-bottom-color: #4731b6; }
+.np-note-warning { border-bottom-color: #ffba68; }
+.np-note-danger { border-bottom-color: #ff9b8a; }
+.np-note-primary { border-bottom-color: #50b5ff; }
+.np-note-success { border-bottom-color: #2dcdb2; }
 
-.note-card-header h3 {
-  margin: 0 0 12px 0;
-  color: #2d2d2d;
-  font-size: 1.5rem;
-  font-weight: 600;
-  font-family: 'Crimson Text', Georgia, serif;
-}
-
-.note-card-body {
-  margin-bottom: 16px;
-}
-
-.note-card-body p {
-  color: #5a5a5a;
-  line-height: 1.7;
-  margin: 0;
-  max-height: 100px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  font-size: 1.1rem;
-}
-
-.note-card-footer {
-  border-top: 2px dashed #e8e6e1;
-  padding-top: 12px;
-  margin-top: 16px;
-}
-
-.note-meta {
+.np-note-head,
+.np-note-foot {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin-bottom: 12px;
+  align-items: center;
+  justify-content: space-between;
 }
 
-.note-meta small {
-  color: #5a5a5a;
-  font-size: 0.875rem;
-  font-family: 'IBM Plex Mono', monospace;
+.np-note-head {
+  padding: 16px 16px 0;
 }
 
-.note-actions {
+.np-note-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  font-size: 20px;
+  background: #fff;
+}
+
+.np-tone-info { color: #17a2b8; }
+.np-tone-purple { color: #4731b6; }
+.np-tone-warning { color: #e39b3b; }
+.np-tone-danger { color: #ef6f5e; }
+.np-tone-primary { color: #50b5ff; }
+.np-tone-success { color: #2dcdb2; }
+
+.np-tone-text-info { color: #17a2b8; }
+.np-tone-text-purple { color: #4731b6; }
+.np-tone-text-warning { color: #e39b3b; }
+.np-tone-text-danger { color: #ef6f5e; }
+.np-tone-text-primary { color: #50b5ff; }
+.np-tone-text-success { color: #2dcdb2; }
+
+.np-note-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.np-tool {
+  border: 0;
+  background: transparent;
+  color: #8a92a6;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+.np-tool:hover {
+  background: #f4f6fb;
+  color: #324253;
+}
+
+.np-note-menu {
+  position: absolute;
+  right: 0;
+  top: 36px;
+  width: 190px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(50, 66, 83, 0.14);
+  padding: 8px;
+  z-index: 6;
+}
+
+.np-note-menu button {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: #324253;
+  font-size: 13px;
   display: flex;
   gap: 8px;
+  align-items: center;
 }
 
-.btn-edit {
+.np-note-menu button:hover {
+  background: #f4f6fb;
+}
+
+.np-note-menu .danger {
+  color: #ef6f5e;
+}
+
+.np-note-body {
+  padding: 16px;
   flex: 1;
-  background-color: #6b9080;
-  color: white;
-  padding: 10px 16px;
-  border: 2px solid #2d2d2d;
-  border-radius: 8px;
-  cursor: pointer;
-  font-family: 'IBM Plex Mono', monospace;
+}
+
+.np-note-body h4 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 8px;
+  color: #324253;
+}
+
+.np-note-body p {
+  margin: 0;
+  color: #676e8a;
   font-size: 14px;
+  line-height: 1.6;
+}
+
+.np-note-foot {
+  padding: 12px 16px 16px;
+  font-size: 13px;
   font-weight: 500;
-  transition: all 0.3s;
-  box-shadow: 3px 3px 0 rgba(45, 45, 45, 0.2);
 }
 
-.btn-edit:hover {
-  background-color: #5a7a6a;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 rgba(45, 45, 45, 0.3);
-}
-
-.btn-delete {
-  flex: 1;
-  background-color: #ef4444;
-  color: white;
-  padding: 10px 16px;
-  border: 2px solid #2d2d2d;
-  border-radius: 8px;
-  cursor: pointer;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 14px;
-  font-weight: 500;
-  transition: all 0.3s;
-  box-shadow: 3px 3px 0 rgba(45, 45, 45, 0.2);
-}
-
-.btn-delete:hover {
-  background-color: #dc2626;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 rgba(45, 45, 45, 0.3);
+.np-note-foot span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
