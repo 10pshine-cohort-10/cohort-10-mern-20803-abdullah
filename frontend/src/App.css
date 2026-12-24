@@ -1,49 +1,205 @@
+/* App.css - Global Styles with Bootstrap Integration */
+
 * {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: #faf9f6;
-  color: #181d15;
-  font-family: 'Instrument Sans', system-ui, sans-serif;
+  background-color: #f8f9fa;
+  color: #5a5c69;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .App {
   min-height: 100vh;
-  background-color: #faf9f6;
+  background-color: #f8f9fa;
 }
 
-/* Button utilities */
-.btn {
-  padding: 12px 24px;
-  border: 3px solid #2d2d2d;
-  border-radius: 10px;
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 16px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.3s;
-  box-shadow: 5px 5px 0 rgba(45, 45, 45, 0.2);
+/* Utility Classes */
+.mr-1 {
+  margin-right: 0.25rem !important;
 }
 
-.btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 rgba(45, 45, 45, 0.3);
+.mr-2 {
+  margin-right: 0.5rem !important;
 }
 
-.btn-primary {
-  background-color: #6b9080;
-  color: white;
+.ml-2 {
+  margin-left: 0.5rem !important;
 }
 
-.btn-secondary {
-  background-color: white;
-  color: #2d2d2d;
+.mt-1 {
+  margin-top: 0.25rem !important;
 }
 
-.btn-secondary:hover {
-  background-color: #2d2d2d;
-  color: white;
+.mt-2 {
+  margin-top: 0.5rem !important;
 }
+
+.mt-3 {
+  margin-top: 1rem !important;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem !important;
+}
+
+.mb-3 {
+  margin-bottom: 1rem !important;
+}
+
+.mb-4 {
+  margin-bottom: 1.5rem !important;
+}
+
+/* Text Utilities */
+.text-center {
+  text-align: center !important;
+}
+
+.text-right {
+  text-align: right !important;
+}
+
+.text-muted {
+  color: #858796 !important;
+}
+
+.text-primary {
+  color: #4e73df !important;
+}
+
+.text-danger {
+  color: #e74a3b !important;
+}
+
+/* Flexbox Utilities */
+.d-flex {
+  display: flex !important;
+}
+
+.flex-grow-1 {
+  flex-grow: 1 !important;
+}
+
+.align-items-center {
+  align-items: center !important;
+}
+
+.align-items-start {
+  align-items: flex-start !important;
+}
+
+.justify-content-between {
+  justify-content: space-between !important;
+}
+
+.justify-content-center {
+  justify-content: center !important;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+@media (min-width: 576px) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+@media (min-width: 768px) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@media (min-width: 992px) {
+  .container {
+    max-width: 960px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1140px;
+  }
+}
+
+/* Responsive Helpers */
+@media (max-width: 991px) {
+  .mb-lg-0 {
+    margin-bottom: 0 !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .mb-md-0 {
+    margin-bottom: 0 !important;
+  }
+}
+
+/* Smooth Transitions */
+* {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Focus Outline */
+*:focus {
+  outline: none;
+}
+
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 2px solid #4e73df;
+  outline-offset: 2px;
+}
+
+/* Loading Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner {
+  border: 3px solid #f3f3f3;
+  border-top: 3px solid #4e73df;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 1s linear infinite;
+  margin: 20px auto;
+}
+

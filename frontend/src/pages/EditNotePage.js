@@ -19,7 +19,7 @@ function EditNotePage() {
   const fetchNote = async () => {
     try {
       setLoading(true);
-      const response = await api.get(`/api/notes/${id}`);
+      const response = await api.get(`/notes/${id}`);
       setNote(response.data.data);
       setError(null);
     } catch (err) {
@@ -34,7 +34,7 @@ function EditNotePage() {
     try {
       setSaving(true);
       setError(null);
-      await api.put(`/api/notes/${id}`, noteData);
+      await api.put(`/notes/${id}`, noteData);
       navigate('/notes');
     } catch (err) {
       setError(err.response?.data?.message || 'Failed to update note. Please try again.');
@@ -73,7 +73,7 @@ function EditNotePage() {
   return (
     <div className="edit-note-page">
       <div className="page-header">
-        <h1>✏️ Edit Note</h1>
+        <h1>Edit Note</h1>
       </div>
 
       {error && (

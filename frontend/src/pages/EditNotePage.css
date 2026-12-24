@@ -1,61 +1,40 @@
 .edit-note-page {
-  max-width: 900px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 40px 20px;
-  background-color: #faf9f6;
-  min-height: 100vh;
-  font-family: 'Crimson Text', Georgia, serif;
+  font-family: 'Poppins', sans-serif;
+  color: #324253;
 }
 
-.page-header {
-  margin-bottom: 32px;
-  text-align: center;
+.edit-note-page .page-header {
+  margin-bottom: 20px;
 }
 
-.page-header h1 {
+.edit-note-page .page-header h1 {
   margin: 0;
-  color: #2d2d2d;
-  font-size: 2.5rem;
-  font-weight: 400;
+  font-size: 28px;
+  font-weight: 600;
 }
 
-.loading {
+.edit-note-page .loading {
   text-align: center;
-  padding: 40px 20px;
-  color: #5a5a5a;
-  font-family: 'IBM Plex Mono', monospace;
+  padding: 32px 16px;
+  color: #8a92a6;
 }
 
-.error-message {
-  background-color: #fff4f4;
-  border: 2px solid #ef4444;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 24px;
-  box-shadow: 6px 6px 0 rgba(239, 68, 68, 0.1);
+.edit-note-page .error-message {
+  background: #fff4f4;
+  border: 1px solid #ff9b8a;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 16px;
 }
 
-.error-message p {
-  margin: 0 0 16px 0;
-  color: #b91c1c;
-  font-family: 'IBM Plex Mono', monospace;
-}
-
-.error-message button {
-  margin-right: 12px;
-  padding: 10px 20px;
-  background-color: #6b9080;
-  color: white;
-  border: 2px solid #2d2d2d;
+.edit-note-page .error-message button {
+  margin-right: 8px;
+  padding: 8px 14px;
+  background: #50b5ff;
+  color: #fff;
+  border: 0;
   border-radius: 8px;
   cursor: pointer;
-  font-family: 'IBM Plex Mono', monospace;
-  transition: all 0.3s;
-  box-shadow: 3px 3px 0 rgba(45, 45, 45, 0.2);
-}
-
-.error-message button:hover {
-  background-color: #5a7a6a;
-  transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0 rgba(45, 45, 45, 0.3);
 }
