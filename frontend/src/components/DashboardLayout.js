@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useTheme } from '../contexts/ThemeContext';
 import './DashboardLayout.css';
 
 function DashboardLayout({ children }) {
@@ -12,6 +13,7 @@ function DashboardLayout({ children }) {
   const location = useLocation();
   const navigate = useNavigate();
   const { user, logout } = useAuth();
+  const { theme, toggleTheme, isDark } = useTheme();
 
   const params = new URLSearchParams(location.search);
   const notebook = params.get('notebook');
@@ -135,6 +137,28 @@ function DashboardLayout({ children }) {
             <i className="ri-delete-bin-line" />
             <span>Bin</span>
           </NavLink>
+          
+          <button 
+            type="button" 
+            className="np-theme-toggle" 
+            onClick={toggleTheme}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '12px',
+              padding: '12px 20px',
+              background: 'none',
+              border: 'none',
+              color: 'inherit',
+              cursor: 'pointer',
+              width: '100%',
+              fontSize: '15px',
+              textAlign: 'left'
+            }}
+          >
+            <i className={`fas ${isDark ? 'fa-sun' : 'fa-moon'}`} style={{ fontSize: '18px', minWidth: '20px' }}></i>
+            <span>{isDark ? 'Light Mode' : 'Dark Mode'}</span>
+          </button>
         </nav>
 
         <div className="np-upgrade">

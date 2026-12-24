@@ -45,7 +45,14 @@ function NoteCard({
     });
   };
 
-  const preview = (note.content || 'No content yet').slice(0, 140);
+  // Strip HTML tags for preview and limit to 140 characters
+  const stripHtml = (html) => {
+    const tmp = document.createElement('div');
+    tmp.innerHTML = html;
+    return tmp.textContent || tmp.innerText || '';
+  };
+
+  const preview = stripHtml(note.content || 'No content yet').slice(0, 140);
 
   return (
     <article className={`np-note np-note-${accent}`}>
@@ -80,6 +87,16 @@ function NoteCard({
       <div className="np-note-body">
         <h4>{note.title || 'Untitled Note'}</h4>
         <p>{preview}</p>
+        {note.tags && (
+          <div className="np-note-tags">
+            {note.tags.split(',').map((tag, index) => (
+              <span key={index} className="np-tag">
+                <i className="ri-price-tag-3-line"></i>
+                {tag.trim()}
+              </span>
+            ))}
+          </div>
+        )}
       </div>
       <footer className={`np-note-foot np-tone-text-${accent}`}>
         <span><i className={shared ? 'ri-group-line' : 'ri-user-line'} /> {shared ? 'Shared' : 'Only You'}</span>

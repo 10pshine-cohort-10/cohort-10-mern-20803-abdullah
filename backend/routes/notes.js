@@ -7,12 +7,24 @@ const {
   getNoteById,
   updateNote,
   deleteNote,
+  getUserTags,
+  getNotesByTag,
 } = require('../controllers/notesController');
 
 // @route   POST /api/notes
 // @desc    Create a new note
 // @access  Private
 router.post('/', authenticate, createNote);
+
+// @route   GET /api/notes/tags
+// @desc    Get all tags for authenticated user
+// @access  Private
+router.get('/tags', authenticate, getUserTags);
+
+// @route   GET /api/notes/tag/:tagName
+// @desc    Get notes by tag
+// @access  Private
+router.get('/tag/:tagName', authenticate, getNotesByTag);
 
 // @route   GET /api/notes
 // @desc    Get all notes for authenticated user
