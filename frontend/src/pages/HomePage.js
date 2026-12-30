@@ -60,19 +60,19 @@ function HomePage() {
           >
             About Us
           </a>
-          <a
-            href="#cta"
+          <Link
+            to="/login"
             className="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-background transition-colors duration-state-change ease-state-change"
           >
-            Resources
-          </a>
+            Login
+          </Link>
         </nav>
 
         <Link
-          to="/notes"
-          className="inline-flex items-center justify-center rounded-full border border-ink-border bg-light-surface text-light-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-border whitespace-nowrap"
+          to="/signup"
+          className="inline-flex items-center justify-center rounded-full border border-ink-border bg-light-primary text-light-on-primary px-gutter-lg py-gutter-sm font-label text-label-lg transition-colors duration-state-change ease-state-change hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink-border whitespace-nowrap"
         >
-          Download Now
+          Sign Up
         </Link>
       </header>
 

@@ -17,7 +17,12 @@ exports.createNote = async (req, res, next) => {
       });
     }
 
-    const note = await Note.create({ title, content: content || '' });
+    // Create note with user ID from authenticated user
+    const note = await Note.create({ 
+      title, 
+      content: content || '',
+      userId: req.user.id 
+    });
 
     res.status(201).json({
       success: true,
@@ -31,12 +36,13 @@ exports.createNote = async (req, res, next) => {
 };
 
 /**
- * Get all notes
+ * Get all notes for authenticated user
  * GET /api/notes
  */
 exports.getAllNotes = async (req, res, next) => {
   try {
-    const notes = await Note.findAll();
+    // Get only the authenticated user's notes
+    const notes = await Note.findByUserId(req.user.id);
 
     res.status(200).json({
       success: true,
@@ -63,6 +69,14 @@ exports.getNoteById = async (req, res, next) => {
       return res.status(404).json({
         error: 'Not Found',
         message: `Note with id ${id} not found`,
+      });
+    }
+
+    // Verify note belongs to authenticated user
+    if (note.user_id !== req.user.id) {
+      return res.status(403).json({
+        error: 'Forbidden',
+        message: 'You do not have permission to access this note',
       });
     }
 
@@ -93,14 +107,25 @@ exports.updateNote = async (req, res, next) => {
       });
     }
 
-    const note = await Note.update(id, { title, content: content || '' });
-
-    if (!note) {
+    // Check if note exists and belongs to user
+    const existingNote = await Note.findById(id);
+    
+    if (!existingNote) {
       return res.status(404).json({
         error: 'Not Found',
         message: `Note with id ${id} not found`,
       });
     }
+
+    // Verify note belongs to authenticated user
+    if (existingNote.user_id !== req.user.id) {
+      return res.status(403).json({
+        error: 'Forbidden',
+        message: 'You do not have permission to update this note',
+      });
+    }
+
+    const note = await Note.update(id, { title, content: content || '' });
 
     res.status(200).json({
       success: true,
@@ -121,14 +146,25 @@ exports.deleteNote = async (req, res, next) => {
   try {
     const { id } = req.params;
 
-    const deleted = await Note.delete(id);
-
-    if (!deleted) {
+    // Check if note exists and belongs to user
+    const existingNote = await Note.findById(id);
+    
+    if (!existingNote) {
       return res.status(404).json({
         error: 'Not Found',
         message: `Note with id ${id} not found`,
       });
     }
+
+    // Verify note belongs to authenticated user
+    if (existingNote.user_id !== req.user.id) {
+      return res.status(403).json({
+        error: 'Forbidden',
+        message: 'You do not have permission to delete this note',
+      });
+    }
+
+    const deleted = await Note.delete(id);
 
     res.status(200).json({
       success: true,

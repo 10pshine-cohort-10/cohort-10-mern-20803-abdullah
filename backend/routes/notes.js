@@ -1,5 +1,6 @@
 const express = require('express');
 const router = express.Router();
+const { authenticate } = require('../middleware/auth');
 const {
   createNote,
   getAllNotes,
@@ -10,27 +11,27 @@ const {
 
 // @route   POST /api/notes
 // @desc    Create a new note
-// @access  Public
-router.post('/', createNote);
+// @access  Private
+router.post('/', authenticate, createNote);
 
 // @route   GET /api/notes
-// @desc    Get all notes
-// @access  Public
-router.get('/', getAllNotes);
+// @desc    Get all notes for authenticated user
+// @access  Private
+router.get('/', authenticate, getAllNotes);
 
 // @route   GET /api/notes/:id
 // @desc    Get a single note by ID
-// @access  Public
-router.get('/:id', getNoteById);
+// @access  Private
+router.get('/:id', authenticate, getNoteById);
 
 // @route   PUT /api/notes/:id
 // @desc    Update a note
-// @access  Public
-router.put('/:id', updateNote);
+// @access  Private
+router.put('/:id', authenticate, updateNote);
 
 // @route   DELETE /api/notes/:id
 // @desc    Delete a note
-// @access  Public
-router.delete('/:id', deleteNote);
+// @access  Private
+router.delete('/:id', authenticate, deleteNote);
 
 module.exports = router;

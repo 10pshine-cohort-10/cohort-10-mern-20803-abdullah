@@ -1,16 +1,18 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useAuth } from '../contexts/AuthContext';
 import './Navigation.css';
 
 function Navigation() {
   const location = useLocation();
+  const { user, logout } = useAuth();
 
   const isActive = (path) => {
     return location.pathname === path ? 'active' : '';
   };
 
-  // Don't show navigation on landing page
-  if (location.pathname === '/') {
+  // Don't show navigation on landing page, login, or signup
+  if (location.pathname === '/' || location.pathname === '/login' || location.pathname === '/signup') {
     return null;
   }
 
@@ -32,6 +34,18 @@ function Navigation() {
               + New Note
             </Link>
           </li>
+          {user && (
+            <>
+              <li className="user-info">
+                <span>👤 {user.username}</span>
+              </li>
+              <li>
+                <button onClick={logout} className="logout-button">
+                  Logout
+                </button>
+              </li>
+            </>
+          )}
         </ul>
       </div>
     </nav>
