@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
+import { ThemeProvider } from './contexts/ThemeContext';
 import DashboardLayout from './components/DashboardLayout';
 import ProtectedRoute from './components/ProtectedRoute';
 import HomePage from './pages/HomePage';
@@ -14,6 +15,8 @@ import EditNotePage from './pages/EditNotePage';
 import 'bootstrap/dist/css/bootstrap.min.css';
 // FontAwesome CSS
 import '@fortawesome/fontawesome-free/css/all.min.css';
+// Dark Mode CSS
+import './styles/dark-mode.css';
 // Custom App CSS
 import './App.css';
 
@@ -85,9 +88,11 @@ function App() {
         v7_relativeSplatPath: true,
       }}
     >
-      <AuthProvider>
-        <AppContent />
-      </AuthProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <AppContent />
+        </AuthProvider>
+      </ThemeProvider>
     </Router>
   );
 }

@@ -390,3 +390,21 @@
     display: none;
   }
 }
+
+
+/* Dark Mode Toggle Button */
+.np-theme-toggle {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.np-theme-toggle:hover {
+  background-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+.np-theme-toggle i {
+  transition: transform 0.3s ease;
+}
+
+.np-theme-toggle:hover i {
+  transform: rotate(20deg);
+}

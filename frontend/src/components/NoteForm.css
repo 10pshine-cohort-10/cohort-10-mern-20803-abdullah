@@ -78,3 +78,215 @@
   color: #50b5ff;
   border: 1px solid #50b5ff;
 }
+
+
+/* Rich Text Editor Styling */
+.rich-editor {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rich-editor.disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Quill toolbar styling */
+.ql-toolbar {
+  background-color: #f8f9fa;
+  border: 2px solid #e8e6e1 !important;
+  border-bottom: none !important;
+  border-radius: 8px 8px 0 0;
+  padding: 12px;
+}
+
+/* Quill editor container */
+.ql-container {
+  border: 2px solid #e8e6e1 !important;
+  border-radius: 0 0 8px 8px;
+  font-family: 'Crimson Text', Georgia, serif;
+  font-size: 16px;
+  min-height: 300px;
+}
+
+.ql-editor {
+  min-height: 300px;
+  padding: 20px;
+}
+
+.ql-editor.ql-blank::before {
+  color: #999;
+  font-style: italic;
+}
+
+/* Toolbar buttons */
+.ql-toolbar button {
+  transition: all 0.2s ease;
+}
+
+.ql-toolbar button:hover {
+  background-color: #e8e6e1;
+  border-radius: 4px;
+}
+
+.ql-toolbar button.ql-active {
+  background-color: #6b9080;
+  color: white;
+  border-radius: 4px;
+}
+
+/* Dropdown menus */
+.ql-toolbar .ql-picker-label {
+  transition: all 0.2s ease;
+}
+
+.ql-toolbar .ql-picker-label:hover {
+  background-color: #e8e6e1;
+  border-radius: 4px;
+}
+
+/* Editor focus state */
+.ql-container.ql-snow {
+  border-color: #e8e6e1 !important;
+}
+
+.rich-editor:focus-within .ql-container {
+  border-color: #6b9080 !important;
+  box-shadow: 0 0 0 3px rgba(107, 144, 128, 0.1);
+}
+
+.rich-editor:focus-within .ql-toolbar {
+  border-color: #6b9080 !important;
+}
+
+/* Dark mode support for rich editor */
+[data-theme="dark"] .rich-editor,
+[data-theme="dark"] .ql-toolbar {
+  background-color: #353b5a;
+}
+
+[data-theme="dark"] .ql-toolbar {
+  border-color: #3a3f5c !important;
+  background-color: #2d3250;
+}
+
+[data-theme="dark"] .ql-container {
+  border-color: #3a3f5c !important;
+  background-color: #353b5a;
+}
+
+[data-theme="dark"] .ql-editor {
+  color: #f0f2f5;
+}
+
+[data-theme="dark"] .ql-editor.ql-blank::before {
+  color: #b8bcc8;
+}
+
+[data-theme="dark"] .ql-toolbar button {
+  color: #b8bcc8;
+}
+
+[data-theme="dark"] .ql-toolbar button:hover {
+  background-color: #3a3f5c;
+  color: #f0f2f5;
+}
+
+[data-theme="dark"] .ql-toolbar button.ql-active {
+  background-color: #1b84ff;
+  color: #ffffff;
+}
+
+[data-theme="dark"] .ql-toolbar .ql-stroke {
+  stroke: #b8bcc8;
+}
+
+[data-theme="dark"] .ql-toolbar .ql-fill {
+  fill: #b8bcc8;
+}
+
+[data-theme="dark"] .ql-toolbar button:hover .ql-stroke,
+[data-theme="dark"] .ql-toolbar button.ql-active .ql-stroke {
+  stroke: #ffffff;
+}
+
+[data-theme="dark"] .ql-toolbar button:hover .ql-fill,
+[data-theme="dark"] .ql-toolbar button.ql-active .ql-fill {
+  fill: #ffffff;
+}
+
+[data-theme="dark"] .ql-picker-label {
+  color: #b8bcc8;
+}
+
+[data-theme="dark"] .ql-picker-options {
+  background-color: #353b5a;
+  border-color: #3a3f5c;
+}
+
+[data-theme="dark"] .ql-picker-item {
+  color: #b8bcc8;
+}
+
+[data-theme="dark"] .ql-picker-item:hover {
+  background-color: #3a3f5c;
+  color: #f0f2f5;
+}
+
+
+/* Tags Input Styling */
+.tags-input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e8e6e1;
+  border-radius: 8px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.tags-input:focus {
+  outline: none;
+  border-color: #6b9080;
+  box-shadow: 0 0 0 3px rgba(107, 144, 128, 0.1);
+}
+
+.form-hint {
+  display: block;
+  margin-top: 8px;
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.form-hint i {
+  margin-right: 6px;
+  color: #6b9080;
+}
+
+.optional {
+  color: #999;
+  font-weight: normal;
+  font-size: 14px;
+}
+
+/* Dark mode for tags input */
+[data-theme="dark"] .tags-input {
+  background-color: #353b5a;
+  border-color: #3a3f5c;
+  color: #f0f2f5;
+}
+
+[data-theme="dark"] .tags-input:focus {
+  border-color: #1b84ff;
+  background-color: #353b5a;
+}
+
+[data-theme="dark"] .form-hint {
+  color: #b8bcc8;
+}
+
+[data-theme="dark"] .optional {
+  color: #b8bcc8;
+}

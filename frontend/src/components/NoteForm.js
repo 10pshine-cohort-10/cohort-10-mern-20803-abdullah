@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import ReactQuill from 'react-quill';
+import 'react-quill/dist/quill.snow.css';
 import './NoteForm.css';
 
 function NoteForm({ 
-  initialData = { title: '', content: '' },
+  initialData = { title: '', content: '', tags: '' },
   onSubmit,
   onCancel,
   loading = false,
@@ -10,6 +12,29 @@ function NoteForm({
 }) {
   const [formData, setFormData] = useState(initialData);
   const [errors, setErrors] = useState({});
+
+  // Rich text editor configuration
+  const modules = {
+    toolbar: [
+      [{ 'header': [1, 2, 3, false] }],
+      ['bold', 'italic', 'underline', 'strike'],
+      [{ 'list': 'ordered'}, { 'list': 'bullet' }],
+      [{ 'indent': '-1'}, { 'indent': '+1' }],
+      [{ 'color': [] }, { 'background': [] }],
+      [{ 'align': [] }],
+      ['link', 'image'],
+      ['clean']
+    ],
+  };
+
+  const formats = [
+    'header',
+    'bold', 'italic', 'underline', 'strike',
+    'list', 'bullet', 'indent',
+    'color', 'background',
+    'align',
+    'link', 'image'
+  ];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -25,6 +50,13 @@ function NoteForm({
         [name]: '',
       }));
     }
+  };
+
+  const handleContentChange = (content) => {
+    setFormData(prev => ({
+      ...prev,
+      content: content,
+    }));
   };
 
   const validate = () => {
@@ -49,6 +81,7 @@ function NoteForm({
       onSubmit({
         title: formData.title.trim(),
         content: formData.content.trim(),
+        tags: formData.tags.trim(),
       });
     }
   };
@@ -77,15 +110,35 @@ function NoteForm({
 
       <div className="form-group">
         <label htmlFor="content">Content</label>
-        <textarea
-          id="content"
-          name="content"
+        <ReactQuill
+          theme="snow"
           value={formData.content}
-          onChange={handleChange}
-          placeholder="Enter note content (optional)"
-          rows="10"
-          disabled={loading}
+          onChange={handleContentChange}
+          modules={modules}
+          formats={formats}
+          placeholder="Write your note content here... (use the toolbar for formatting)"
+          className={`rich-editor ${loading ? 'disabled' : ''}`}
+          readOnly={loading}
         />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="tags">
+          Tags <span className="optional">(optional)</span>
+        </label>
+        <input
+          type="text"
+          id="tags"
+          name="tags"
+          value={formData.tags}
+          onChange={handleChange}
+          placeholder="work, personal, important (comma-separated)"
+          disabled={loading}
+          className="tags-input"
+        />
+        <small className="form-hint">
+          <i className="fas fa-tag"></i> Separate tags with commas (e.g., work, meeting, urgent)
+        </small>
       </div>
 
       <div className="form-actions">

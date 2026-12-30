@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 # Dependencies
 node_modules/
 npm-debug.log*
@@ -54,3 +55,6 @@ temp/
 # SonarQube
 .scannerwork/
 .sonar/
+=======
+node_modules
+>>>>>>> Stashed changes

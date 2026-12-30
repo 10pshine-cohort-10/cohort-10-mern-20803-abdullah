@@ -138,3 +138,34 @@
   align-items: center;
   gap: 6px;
 }
+
+
+/* Tags on Note Card */
+.np-note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.np-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  background-color: rgba(27, 132, 255, 0.1);
+  color: #1b84ff;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.np-tag i {
+  font-size: 11px;
+}
+
+/* Dark mode for tags */
+[data-theme="dark"] .np-tag {
+  background-color: rgba(27, 132, 255, 0.2);
+  color: #5ba3ff;
+}

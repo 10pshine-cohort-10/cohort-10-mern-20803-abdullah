@@ -7,7 +7,7 @@ const logger = require('../utils/logger');
  */
 exports.createNote = async (req, res, next) => {
   try {
-    const { title, content } = req.body;
+    const { title, content, tags } = req.body;
 
     // Validation
     if (!title || title.trim() === '') {
@@ -21,6 +21,7 @@ exports.createNote = async (req, res, next) => {
     const note = await Note.create({ 
       title, 
       content: content || '',
+      tags: tags || '',
       userId: req.user.id 
     });
 
@@ -131,7 +132,7 @@ exports.getNoteById = async (req, res, next) => {
 exports.updateNote = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { title, content } = req.body;
+    const { title, content, tags } = req.body;
 
     // Validation
     if (!title || title.trim() === '') {
@@ -159,7 +160,7 @@ exports.updateNote = async (req, res, next) => {
       });
     }
 
-    const note = await Note.update(id, { title, content: content || '' });
+    const note = await Note.update(id, { title, content: content || '', tags: tags || '' });
 
     res.status(200).json({
       success: true,
@@ -206,6 +207,47 @@ exports.deleteNote = async (req, res, next) => {
     });
   } catch (error) {
     logger.error({ error: error.message }, 'Error in deleteNote controller');
+    next(error);
+  }
+};
+
+
+/**
+ * Get all tags for user
+ * GET /api/notes/tags
+ */
+exports.getUserTags = async (req, res, next) => {
+  try {
+    const tags = await Note.getUserTags(req.user.id);
+
+    res.status(200).json({
+      success: true,
+      data: tags,
+      count: tags.length,
+    });
+  } catch (error) {
+    logger.error({ error: error.message }, 'Error in getUserTags controller');
+    next(error);
+  }
+};
+
+/**
+ * Get notes by tag
+ * GET /api/notes/tag/:tagName
+ */
+exports.getNotesByTag = async (req, res, next) => {
+  try {
+    const { tagName } = req.params;
+    const notes = await Note.findByTag(req.user.id, tagName);
+
+    res.status(200).json({
+      success: true,
+      data: notes,
+      count: notes.length,
+      tag: tagName,
+    });
+  } catch (error) {
+    logger.error({ error: error.message }, 'Error in getNotesByTag controller');
     next(error);
   }
 };

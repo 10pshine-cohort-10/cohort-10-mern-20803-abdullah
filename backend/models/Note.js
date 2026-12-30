@@ -4,16 +4,16 @@ const logger = require('../utils/logger');
 class Note {
   /**
    * Create a new note
-   * @param {Object} noteData - Note data {title, content, userId}
+   * @param {Object} noteData - Note data {title, content, userId, tags}
    * @returns {Promise<Object>} Created note with id
    */
   static async create(noteData) {
-    const { title, content, userId } = noteData;
+    const { title, content, userId, tags = '' } = noteData;
 
     try {
       const [result] = await promisePool.query(
-        'INSERT INTO notes (title, content, user_id) VALUES (?, ?, ?)',
-        [title, content, userId]
+        'INSERT INTO notes (title, content, user_id, tags) VALUES (?, ?, ?, ?)',
+        [title, content, userId, tags]
       );
 
       logger.info({ noteId: result.insertId, userId }, 'Note created successfully');
@@ -23,6 +23,7 @@ class Note {
         title,
         content,
         user_id: userId,
+        tags,
         created_at: new Date(),
         updated_at: new Date(),
       };
@@ -98,16 +99,16 @@ class Note {
   /**
    * Update a note
    * @param {number} id - Note ID
-   * @param {Object} noteData - Updated note data {title, content}
+   * @param {Object} noteData - Updated note data {title, content, tags}
    * @returns {Promise<Object|null>} Updated note or null if not found
    */
   static async update(id, noteData) {
-    const { title, content } = noteData;
+    const { title, content, tags = '' } = noteData;
 
     try {
       const [result] = await promisePool.query(
-        'UPDATE notes SET title = ?, content = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
-        [title, content, id]
+        'UPDATE notes SET title = ?, content = ?, tags = ?, updated_at = CURRENT_TIMESTAMP WHERE id = ?',
+        [title, content, tags, id]
       );
 
       if (result.affectedRows === 0) {
@@ -228,6 +229,70 @@ class Note {
       };
     } catch (error) {
       logger.error({ error: error.message, userId, filters }, 'Error searching/filtering notes');
+      throw error;
+    }
+  }
+
+  /**
+   * Get all unique tags for a user
+   * @param {number} userId - User ID
+   * @returns {Promise<Array>} Array of tag objects with counts
+   */
+  static async getUserTags(userId) {
+    try {
+      const [rows] = await promisePool.query(
+        'SELECT tags FROM notes WHERE user_id = ? AND tags IS NOT NULL AND tags != ""',
+        [userId]
+      );
+
+      // Process tags
+      const tagCounts = {};
+      rows.forEach(row => {
+        if (row.tags) {
+          const tags = row.tags.split(',').map(tag => tag.trim()).filter(tag => tag);
+          tags.forEach(tag => {
+            tagCounts[tag] = (tagCounts[tag] || 0) + 1;
+          });
+        }
+      });
+
+      // Convert to array and sort by count
+      const tagsArray = Object.entries(tagCounts)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count);
+
+      logger.info({ userId, tagsCount: tagsArray.length }, 'User tags retrieved successfully');
+      return tagsArray;
+    } catch (error) {
+      logger.error({ error: error.message, userId }, 'Error fetching user tags');
+      throw error;
+    }
+  }
+
+  /**
+   * Find notes by tag for a specific user
+   * @param {number} userId - User ID
+   * @param {string} tag - Tag name
+   * @returns {Promise<Array>} Array of notes with that tag
+   */
+  static async findByTag(userId, tag) {
+    try {
+      const [rows] = await promisePool.query(
+        'SELECT * FROM notes WHERE user_id = ? AND tags LIKE ? ORDER BY created_at DESC',
+        [userId, `%${tag}%`]
+      );
+
+      // Filter to exact tag matches (not partial)
+      const filteredRows = rows.filter(note => {
+        if (!note.tags) return false;
+        const tags = note.tags.split(',').map(t => t.trim());
+        return tags.includes(tag);
+      });
+
+      logger.info({ userId, tag, count: filteredRows.length }, 'Notes by tag retrieved successfully');
+      return filteredRows;
+    } catch (error) {
+      logger.error({ error: error.message, userId, tag }, 'Error fetching notes by tag');
       throw error;
     }
   }

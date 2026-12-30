@@ -332,7 +332,10 @@ function NotesPage() {
                 <i className="ri-close-line" />
               </button>
             </header>
-            <p>{activeNote.content || 'This note has no content yet.'}</p>
+            <div 
+              className="note-content-view"
+              dangerouslySetInnerHTML={{ __html: activeNote.content || '<p class="text-muted">This note has no content yet.</p>' }}
+            />
             <button type="button" className="np-btn-solid" onClick={() => navigate(`/edit/${activeNote.id}`)}>
               Edit
             </button>
