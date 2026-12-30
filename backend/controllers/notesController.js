@@ -38,10 +38,44 @@ exports.createNote = async (req, res, next) => {
 /**
  * Get all notes for authenticated user
  * GET /api/notes
+ * Supports query parameters: search, dateFrom, dateTo, sortBy, sortOrder, limit, offset
  */
 exports.getAllNotes = async (req, res, next) => {
   try {
-    // Get only the authenticated user's notes
+    const {
+      search,
+      dateFrom,
+      dateTo,
+      sortBy,
+      sortOrder,
+      limit,
+      offset
+    } = req.query;
+
+    // If any filter parameters are provided, use search and filter
+    if (search || dateFrom || dateTo || sortBy || limit || offset) {
+      const result = await Note.searchAndFilter(req.user.id, {
+        search,
+        dateFrom,
+        dateTo,
+        sortBy,
+        sortOrder,
+        limit,
+        offset
+      });
+
+      return res.status(200).json({
+        success: true,
+        count: result.notes.length,
+        total: result.total,
+        limit: result.limit,
+        offset: result.offset,
+        hasMore: result.hasMore,
+        data: result.notes,
+      });
+    }
+
+    // Otherwise, get all notes (original behavior)
     const notes = await Note.findByUserId(req.user.id);
 
     res.status(200).json({

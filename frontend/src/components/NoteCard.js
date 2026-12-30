@@ -1,54 +1,91 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './NoteCard.css';
 
-function NoteCard({ note, onDelete, onEdit }) {
-  const formatDate = (dateString) => {
-    const options = { 
-      year: 'numeric', 
-      month: 'short', 
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+const ICONS = {
+  info: 'ri-calendar-line',
+  purple: 'ri-cake-2-line',
+  warning: 'ri-equalizer-line',
+  danger: 'ri-edit-2-line',
+  primary: 'ri-image-line',
+  success: 'ri-chat-1-line',
+};
+
+function NoteCard({
+  note,
+  accent = 'info',
+  pinned,
+  favorite,
+  shared,
+  onView,
+  onEdit,
+  onDelete,
+  onPin,
+  onFavorite,
+  onShare,
+  onNotebook,
+  onRemind,
+}) {
+  const [open, setOpen] = useState(false);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    const close = (event) => {
+      if (menuRef.current && !menuRef.current.contains(event.target)) setOpen(false);
     };
-    return new Date(dateString).toLocaleDateString('en-US', options);
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, []);
+
+  const formatDate = (value) => {
+    if (!value) return '';
+    return new Date(value).toLocaleDateString('en-US', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
   };
 
-  return (
-    <div className="note-card">
-      <div className="note-card-header">
-        <h3>{note.title}</h3>
-      </div>
-      
-      <div className="note-card-body">
-        <p>{note.content || 'No content'}</p>
-      </div>
+  const preview = (note.content || 'No content yet').slice(0, 140);
 
-      <div className="note-card-footer">
-        <div className="note-meta">
-          <small>Created: {formatDate(note.created_at)}</small>
-          {note.updated_at && note.updated_at !== note.created_at && (
-            <small>Updated: {formatDate(note.updated_at)}</small>
+  return (
+    <article className={`np-note np-note-${accent}`}>
+      <header className="np-note-head">
+        <span className={`np-note-icon np-tone-${accent}`}>
+          <i className={ICONS[accent] || ICONS.info} />
+        </span>
+        <div className="np-note-tools" ref={menuRef}>
+          <button type="button" className="np-tool" onClick={onPin} title={pinned ? 'Unpin' : 'Pin'}>
+            <i className="ri-pushpin-line" />
+          </button>
+          <button type="button" className="np-tool" onClick={onFavorite} title={favorite ? 'Unfavourite' : 'Favourite'}>
+            <i className={favorite ? 'ri-heart-fill' : 'ri-heart-line'} />
+          </button>
+          <button type="button" className="np-tool" onClick={() => setOpen((value) => !value)} aria-label="Note actions">
+            <i className="ri-more-fill" />
+          </button>
+          {open && (
+            <div className="np-note-menu">
+              <button type="button" onClick={onView}><i className="ri-eye-line" /> View</button>
+              <button type="button" onClick={onEdit}><i className="ri-edit-line" /> Edit</button>
+              <button type="button" onClick={onShare}><i className="ri-share-line" /> {shared ? 'Unshare' : 'Share'}</button>
+              <button type="button" onClick={onRemind}><i className="ri-time-line" /> Reminder</button>
+              <button type="button" onClick={() => onNotebook('Project Plans')}>Project Plans</button>
+              <button type="button" onClick={() => onNotebook('Routine Notes')}>Routine Notes</button>
+              <button type="button" onClick={() => onNotebook('Planning')}>Planning</button>
+              <button type="button" className="danger" onClick={onDelete}><i className="ri-delete-bin-line" /> Move to trash</button>
+            </div>
           )}
         </div>
-
-        <div className="note-actions">
-          <button 
-            className="btn btn-edit"
-            onClick={() => onEdit(note.id)}
-            aria-label="Edit note"
-          >
-            ✏️ Edit
-          </button>
-          <button 
-            className="btn btn-delete"
-            onClick={() => onDelete(note.id)}
-            aria-label="Delete note"
-          >
-            🗑️ Delete
-          </button>
-        </div>
+      </header>
+      <div className="np-note-body">
+        <h4>{note.title || 'Untitled Note'}</h4>
+        <p>{preview}</p>
       </div>
-    </div>
+      <footer className={`np-note-foot np-tone-text-${accent}`}>
+        <span><i className={shared ? 'ri-group-line' : 'ri-user-line'} /> {shared ? 'Shared' : 'Only You'}</span>
+        <span><i className="ri-calendar-line" /> {formatDate(note.created_at)}</span>
+      </footer>
+    </article>
   );
 }
 

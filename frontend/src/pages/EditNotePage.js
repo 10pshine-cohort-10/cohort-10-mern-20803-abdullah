@@ -73,7 +73,7 @@ function EditNotePage() {
   return (
     <div className="edit-note-page">
       <div className="page-header">
-        <h1>✏️ Edit Note</h1>
+        <h1>Edit Note</h1>
       </div>
 
       {error && (

@@ -1,72 +1,80 @@
 .note-form {
-  max-width: 700px;
-  margin: 0 auto;
-  background: white;
-  padding: 40px;
-  border: 3px solid #2d2d2d;
-  border-radius: 20px;
-  box-shadow: 12px 12px 0 rgba(45, 45, 45, 0.1);
-  font-family: 'Crimson Text', Georgia, serif;
+  background: #fff;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(50, 66, 83, 0.05);
+  font-family: 'Poppins', sans-serif;
 }
 
-.form-group {
-  margin-bottom: 20px;
+.note-form .form-group {
+  margin-bottom: 18px;
 }
 
-.form-group label {
+.note-form .form-group label {
   display: block;
   margin-bottom: 8px;
-  font-weight: 600;
-  color: #2d2d2d;
-  font-size: 1.2rem;
-  font-family: 'Crimson Text', Georgia, serif;
+  font-weight: 500;
+  color: #324253;
 }
 
-.required {
-  color: #ef4444;
+.note-form .required {
+  color: #ef6f5e;
 }
 
-.form-group input,
-.form-group textarea {
+.note-form .form-group input,
+.note-form .form-group textarea {
   width: 100%;
-  padding: 14px;
-  border: 2px solid #2d2d2d;
-  border-radius: 10px;
-  font-size: 16px;
-  font-family: 'Crimson Text', Georgia, serif;
-  transition: all 0.3s;
-  background-color: #faf9f6;
+  padding: 12px 14px;
+  border: 1px solid #e6e9f0;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  background: #fff;
+  color: #324253;
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none;
-  border-color: #6b9080;
-  background-color: white;
-  box-shadow: 4px 4px 0 rgba(107, 144, 128, 0.1);
+.note-form .form-group input:focus,
+.note-form .form-group textarea:focus {
+  border-color: #50b5ff;
+  box-shadow: none;
 }
 
-.form-group input.error,
-.form-group textarea.error {
-  border-color: #ef4444;
-}
-
-.form-group textarea {
+.note-form .form-group textarea {
   resize: vertical;
   min-height: 200px;
-  line-height: 1.7;
+  line-height: 1.6;
 }
 
-.error-message {
+.note-form .error-message {
   display: block;
   margin-top: 6px;
-  color: #ef4444;
-  font-size: 14px;
+  color: #ef6f5e;
+  font-size: 13px;
+  background: none;
+  border: 0;
+  padding: 0;
 }
 
-.form-actions {
+.note-form .form-actions {
   display: flex;
-  gap: 12px;
+  gap: 10px;
   justify-content: flex-end;
-  margin-top: 24px;
+}
+
+.note-form .btn {
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.note-form .btn-primary {
+  background: #50b5ff;
+  border-color: #50b5ff;
+}
+
+.note-form .btn-secondary {
+  background: #fff;
+  color: #50b5ff;
+  border: 1px solid #50b5ff;
 }
